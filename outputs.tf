@@ -10,6 +10,14 @@ output "private_link_service_lookup_auto_approval_subscription_ids" {
   description = "Map of auto_approval_subscription_ids values across all private_link_service_lookup, keyed the same as var.private_link_service_lookup"
   value       = { for k, v in data.azurerm_private_link_service.private_link_service_lookup : k => v.auto_approval_subscription_ids if v.auto_approval_subscription_ids != null && length(v.auto_approval_subscription_ids) > 0 }
 }
+output "private_link_service_lookup_destination_ip_address" {
+  description = "Map of destination_ip_address values across all private_link_service_lookup, keyed the same as var.private_link_service_lookup"
+  value       = { for k, v in data.azurerm_private_link_service.private_link_service_lookup : k => v.destination_ip_address if v.destination_ip_address != null && length(v.destination_ip_address) > 0 }
+}
+output "private_link_service_lookup_fqdns" {
+  description = "Map of fqdns values across all private_link_service_lookup, keyed the same as var.private_link_service_lookup"
+  value       = { for k, v in data.azurerm_private_link_service.private_link_service_lookup : k => v.fqdns if v.fqdns != null && length(v.fqdns) > 0 }
+}
 output "private_link_service_lookup_load_balancer_frontend_ip_configuration_ids" {
   description = "Map of load_balancer_frontend_ip_configuration_ids values across all private_link_service_lookup, keyed the same as var.private_link_service_lookup"
   value       = { for k, v in data.azurerm_private_link_service.private_link_service_lookup : k => v.load_balancer_frontend_ip_configuration_ids if v.load_balancer_frontend_ip_configuration_ids != null && length(v.load_balancer_frontend_ip_configuration_ids) > 0 }
